@@ -1,0 +1,310 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\eps}{\varepsilon}\newcommand{\Om}{\Omega}\newcommand{\om}{\omega}\newcommand{\Oh}{\Omega_{\rm H}}\newcommand{\Oe}{\Omega_{\rm ext}}
+\newcommand{\RR}{\mathbb R}\newcommand{\p}{\partial}\newcommand{\half}{{\textstyle\frac12}}\newcommand{\sig}{\operatorname{sig}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EH}{E_{\rm H}}\newcommand{\Eo}{E_{\rm out}}\newcommand{\cL}{\mathsf L}
+\emergencystretch=2em
+\title{\vspace{-1.2cm}Counting static modes of near-extremal\\rotating black holes and black strings}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 26 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+A black string is a black hole times a line. At certain wave numbers $k$ along the line it has a time-independent deformation. There an instability of Gregory--Laflamme type can begin. We count these onsets when the hole rotates almost as fast as it can. The holes are those of Myers and Perry in odd dimension $D=2N+3$ with all spins equal. (1) For deformations with all symmetries of the hole the number of onsets, counted with multiplicity, is at least $c_N\ln(1/(r_+T))-C_N$ with an explicit $c_N>0$. So it tends to infinity as the temperature $T$ goes to zero. For $D=5$ there are onsets that tend to $\sqrt{15}/r_+$. (2) For the deformations of the string over the $D=5$ hole that carry the maximal charge $2m$, the onsets at the angular velocity of the horizon are infinitely many at every temperature below an explicit value, and none above it. We prove two formulas for their end points that Dias, Ishii, Murata, Santos and Way found numerically. (3) With computer assistance: at $99.95$ per cent of the extremal angular velocity the $D=5$ string has at least three onsets of kind (1). In the literature one onset is reported there. (4) The count follows from a general theorem on Hamiltonian systems with a long throat. The growth of the number of negative modes towards extremality was seen in numbers by Dias, Monteiro and Santos in $D=7$, and the mechanism is that of Durkee and Reall. We show nothing for unequal spins, no exact numbers, and no instability of the hole itself. This is a preprint and has not been peer reviewed.
+\end{abstract}
+
+\section{The question, and what is answered}
+\subsection{In plain words}\label{plain}
+Take a black hole in $D$ dimensions and add a line. The result, a black string, solves Einstein's equations in $D+1$ dimensions. Ruth Gregory and Raymond Laflamme \cite{GL} found that long waves along the string grow in time. The waves with wave number $k$ below a certain value grow, those above do not, and exactly at this value there is a deformation $e^{ikz}h$ that does not depend on time. Such a $k$ is an \emph{onset}. The tensor $h$ is a deformation of the hole with
+\begin{equation}\label{eq}\nabla^c\nabla_ch_{ab}+2R_{acbd}h^{cd}=k^2h_{ab},\end{equation}
+trace-free, divergence-free, regular at the horizon and decaying far away. In other words $-k^2$ is a negative eigenvalue of the Lichnerowicz operator of the hole; one says that the hole has a \emph{negative mode} \cite{GPY,Re}.
+
+Without rotation there is one onset for deformations with all symmetries of the hole. How many are there when the hole rotates? We study the limit in which the hole rotates almost as fast as it can and its temperature goes to zero. Then a long throat forms outside the horizon. In the throat the wave does not grow or decay; it oscillates, if $k$ lies in a certain interval. The longer the throat, the more values of $k$ exist for which the wave fits. We turn this into theorems with explicit factors.
+
+\subsection{Definitions}\label{def}
+Let $N\ge1$, $D=2N+3$. The Myers--Perry hole with equal spins \cite{MP} is
+\begin{gather}\label{metric}ds^2=-f^2dt^2+\frac{dr^2}W+h^2(\sigma-\Om\,dt)^2+r^2ds^2(\mathbb{CP}^N),\qquad h^2=r^2+\frac{2Ma^2}{r^{2N}},\quad\Om=\frac{2Ma}{r^{2N}h^2},\quad f^2=\frac{r^2W}{h^2},\\
+W=1-\frac{\Lambda r^2}{D-1}-\frac{2M}{r^{2N}}\Bigl(1+\frac{\Lambda a^2}{D-1}\Bigr)+\frac{2Ma^2}{r^{2N+2}} ,\nonumber\end{gather}
+where $d\sigma/2$ is the K\"ahler form of $\mathbb{CP}^N$, normalised such that $\sigma^2+ds^2(\mathbb{CP}^N)$ is the round sphere $S^{2N+1}$. It satisfies $R_{ab}=\Lambda g_{ab}$ \cite{KLR}. Until Section~\ref{lam} we take $\Lambda=0$. The horizon radius is $r_+$; $T$ is the temperature, $\Oh=\Om(r_+)$. For $\Lambda=0$ and fixed $r_+$ the spin has a maximal value, at which $T=0$; $\Oe$ is $\Oh$ there. We use
+\[d=\frac{r_+^2-r_-^2}{2r_+^2},\]
+where $r_-^2$ is the next zero of $W$ as a function of $r^2$. For $T\to0$ we have $r_+T=\mathrm{const}\cdot d\,(1+O(d))$. For $D=5$ the constant is $1/(\pi\sqrt2)$, $\Oh^2r_+^2=(1-2d)/(2-2d)$, $\Oh/\Oe=1-d/2+O(d^2)$, and, at fixed mass, $1-a/a_{\rm ext}=d^2/2+O(d^3)$.
+
+\emph{Invariant modes.} An \emph{onset} is a number $k>0$ for which \eqref{eq} has a solution $h\ne0$ that does not depend on time, is invariant under the symmetry group $SU(N+1)\times U(1)$ of the hole and under the reflection $(t,\sigma)\mapsto-(t,\sigma)$, is trace-free and divergence-free, extends smoothly to the horizon with its bifurcation surface, and decays at infinity. The \emph{multiplicity} is the dimension of the space of these $h$.
+
+\emph{Charged modes} exist for $D=5$, where $\mathbb{CP}^1$ is a sphere. Let $\sigma_1,\sigma_2,\sigma_3$ be left-invariant forms on $S^3$ with $d\sigma_1=\sigma_2\wedge\sigma_3$ and cyclic, $\sigma=\sigma_3/2$, and $m\in\{2,\frac52,3,\frac72,\dots\}$. Following \cite{DIMSW} take
+\begin{equation}\label{charged}h=e^{-i\om t}\,Q(r)\,r^2\,Y\,(\sigma_1+i\sigma_2)^2,\end{equation}
+where $Y$ is a function on $S^3$ of spin $j=m-2$ with the highest weight for the left-invariant fields. Together with $e^{ikz}$ it gives the superradiant waves of \cite{DIMSW}; $m$ is their azimuthal number, and one equation for $Q$ remains. The wave turns with the horizon if $\om=2m\Oh$. A \emph{charged onset} is a $k>2m\Oh$ for which there is such a wave, $Q\ne0$, that is regular at the horizon and decays exponentially. For $k\le2m\Oh$ nothing decays exponentially, and we do not count.
+
+\subsection{Results}\label{results}
+Let $\nu=2/N$, and let $0<y_-<y_+$ be the positive roots of
+\begin{equation}\label{cubic}y^3-(2-\nu)y^2-(6+6\nu)y+4+2\nu=0,\qquad k_\pm^2r_+^2=2N(N+1)\bigl(y_\pm-{\textstyle\frac14}\bigr).\end{equation}
+For $k_-<k<k_+$ let $q(k)>0$ be given by
+\begin{equation}\label{q}q^2=y-\frac14-\mathsf m(y),\qquad\mathsf m(y)=\frac{y(y+2)(y+4+\nu)}{8(y+2+\nu)}=\frac{k^2r_+^2}{2N(N+1)},\end{equation}
+and let $q_{\max}$ be its largest value. $\mathsf m$ increases, so $y$ is determined by $k$. For $D=5$
+\[k_-r_+=\sqrt{4\sqrt6-9}=0.8933\dots,\qquad k_+r_+=\sqrt{15}=3.8729\dots,\qquad q_{\max}>0.6499 .\]
+\begin{theorem}[invariant modes]\label{T1} Let $D=2N+3\ge5$ and $\Lambda=0$. There are constants $C$ that depend on $N$ {\rm(}in {\rm(c)} also on $k${\rm)}, not on $T$, such that for small $r_+T$ the following holds.\\
+{\rm(a)} The number of onsets, counted with multiplicity, is at least
+\[\frac{2q_{\max}}\pi\,\ln\frac1{r_+T}-C .\]
+No multiplicity is larger than $3$, so the number of different onsets is at least one third of this.\\
+{\rm(b)} In every open interval inside $(k_-,k_+)$ the number of onsets tends to infinity as $T\to0$. So the supremum $k_{\max}$ of the onsets satisfies $\liminf_{T\to0}k_{\max}\ge k_+$; for $D=5$, $\liminf k_{\max}r_+\ge\sqrt{15}$.\\
+{\rm(c)} For every fixed $k$ in $(k_-,k_+)$ there are infinitely many temperatures $T_n\to0$ at which $k$ is an onset. Between $T_2$ and $T_1>T_2$ there are at least $\frac{q(k)}\pi\ln\frac{T_1}{T_2}-C$, counted with multiplicity.
+\end{theorem}
+For $D=5$ the factor in (a) is larger than $0.41$; at fixed mass the bound is $0.20\ln(1/(1-a/a_{\rm ext}))-C$. Section~\ref{lam} gives the version for the hole with $\Lambda<0$, and with small $\Lambda>0$.
+\begin{theorem}[charged modes]\label{T2} Let $D=5$, $\Lambda=0$, $m\in\{2,\frac52,3,\dots\}$, $c=r_-^2/r_+^2$.\\
+{\rm(a)} If $1-c\ge(4m-1)/(4m^2)$ there is no charged onset. {\rm(b)} If $1-c<(4m-1)/(4m^2)$ there are infinitely many. At each of them $Q$ is unique up to a factor, and they accumulate at $k=2m\Oh$ and nowhere else. In terms of $\Oh$ the border is
+\begin{equation}\label{border}\Oh r_+=\frac{2m-1}{\sqrt{8m^2-4m+1}} .\end{equation}
+{\rm(c)} Every charged onset satisfies $k^2r_+^2<4m^2\Oh^2r_+^2+4m-1$.\\
+{\rm(d)} Let $2m^2<k_1^2r_+^2<2m^2+4m-1$ and $q=\half\sqrt{2m^2+4m-1-k_1^2r_+^2}$. For $T\to0$ the number of charged onsets above $k_1$ is $\frac q\pi\ln\frac1{r_+T}+O(1)$. The largest charged onset satisfies
+\begin{equation}\label{end}\lim_{T\to0}k_{\max}r_+=\sqrt{2m^2+4m-1} .\end{equation}
+\end{theorem}
+Formulas \eqref{border} and \eqref{end} are (4.13) and (4.15) of \cite{DIMSW}. There they are obtained from the behaviour of the equation at its ends and confirmed by numerical solutions, not proved.
+\begin{theorem}[one temperature; computer-assisted]\label{T3} Let $D=5$, $\Lambda=0$ and $r_-^2/r_+^2=499/500$. Then $\Oh=0.99949\dots\,\Oe$ and $1-a/a_{\rm ext}=5.0\times10^{-7}$ at fixed mass. There are at least three onsets of invariant modes, one with $kr_+$ in each of the intervals $(1.3,\,2)$, $(2,\,3.2)$, $(3.2,\,3.8)$.\end{theorem}
+Theorems \ref{T1} and \ref{T2}(d) follow from a general count, Theorem~\ref{T4} in Section~\ref{gen}. It needs no solution outside the throat.
+
+\subsection{What was known}\label{known}
+\emph{Many negative modes near extremality, in numbers.} \'Oscar J.~C.~Dias, Ricardo Monteiro and Jorge E.~Santos \cite{DMS} studied $D=7$ with two of the three spins equal. They count the negative modes on a grid in the plane of the spins. Their Figure~1 shows one to six of them, increasing towards extremality, and they note that each line where another one appears is also the onset of a further instability of the strings. About the limit they name three possibilities, and in all of them there are infinitely many such lines. In one of them the lines squeeze in before extremality; then extremal holes ``would suffer from an infinite number of distinct linear instabilities''. So the growth of the number is their observation, and the infinite number is their expectation. Theorem~\ref{T1} proves a growth without bound, with a logarithmic lower bound, for the smaller class of deformations with all symmetries of the equal-spin hole. It does not decide between their possibilities: in our class the further modes appear in pairs at positive $k$ and do not reach $k=0$ in the throat analysis, while their question is about lines on which $k=0$.
+
+\emph{One onset for $D=5$.} Dias, Takaaki Ishii, Keiju Murata, Santos and Benson Way \cite{DIMSW} compute the onset of the invariant modes of the string over the $D=5$ hole for all rotations up to $\Oh=0.999996\,\Oe$. They write (Section~3.1): ``For any given rotation below extremality \dots\ there is a unique solution with real, positive'' $k$. This is a numerical statement, and it agrees with our programs at the rotations that we tried up to $\Oh=0.9991\,\Oe$. Closer to extremality there are further solutions; the rotation in Theorem~\ref{T3} lies inside their range. The difference is easy to miss, because it is confined to the last $0.1$ per cent of the rotation. Their curve is the largest of the onsets. Their value at $0.999996\,\Oe$ is $kr_+=3.767342$; our counting program gives $3.76734$ and four more, $1.0623$, $1.9428$, $2.3947$, $3.4173$. They extrapolate their curve to $3.783201$ at extremality. By Theorem~\ref{T1}(b) the limit is at least $\sqrt{15}=3.8729\dots$. The approach is slow (Section~\ref{why}), which makes an extrapolation difficult. In a footnote they mention other axisymmetric instabilities that exist only above a critical rotation \cite{DFMRS}; these have less symmetry than our invariant modes. We found their numbers very reliable: every value that we compared agrees with ours in five or six digits (Section~\ref{num}).
+
+\emph{Charged onsets.} Formula \eqref{end} was found in \cite{DIMSW}: the onset at extremality ``seems empirically to be located at the boundary of the oscillating and non-oscillating behaviors'', for reasons that ``are again not completely understood''. Formula \eqref{border} is the point where their onset meets another empirical curve, their (4.12). The reason for both is an inequality of Hardy, used at infinity for \eqref{border} and in the throat for \eqref{end}. They follow one onset for each $m$. By Theorem~\ref{T2}(b) it is the largest of infinitely many. Their formula (4.12), the wave number below which their unstable modes disappear, has the same form as our condition at infinity, but we do not prove it.
+
+\emph{Other work on rotating strings.} Burkhard Kleihaus, Jutta Kunz and Eugen Radu \cite{KKR} showed in numbers that the instability of strings over equal-spin holes persists up to extremality in even string dimensions from six to fourteen. Dias, Pau Figueras, Monteiro, Harvey S.~Reall and Santos \cite{DFMRS} studied strings and holes with equal spins for $D=5$, $7$, $9$, with one onset in our class. For holes that rotate in one plane Dias, Figueras, Monteiro, Santos and Roberto Emparan \cite{DFMSE} expect an infinite sequence of negative modes; there the spin has no maximal value, and the mechanism is another one.
+
+\emph{The mechanism.} Mark Durkee and Reall \cite{DR} conjectured that an extremal hole is unstable if a deformation of its throat has an effective mass below the bound of Peter Breitenlohner and Daniel Z.~Freedman \cite{BF}. Stefan Hollands and Akihiro Ishibashi \cite{HI} proved an extended version. Xinyi Bai \cite{Bai} posted an extension to asymptotically flat extremal vacuum holes in all dimensions $D\ge4$ on 23 December 2026 (not peer reviewed). Hollands and Robert M.~Wald \cite{HW} give the general method for holes and strings. These works do not count modes. For scalar fields Nabil Iqbal, Hong Liu and M\'ark Mezei \cite{ILM} describe the geometric sequence of onsets that belongs to a violated bound; our counts are of this kind. Exponents of static deformations at extremal horizons that are real but not integers were studied by Gary T.~Horowitz, Maciej Kolanowski and Santos \cite{HKS}; there the bound is respected. For the relation between negative modes and strings see \cite{Re}. The link with thermodynamics that Steven S.~Gubser and Indrajit Mitra proposed \cite{GM} is not used here.
+
+\emph{Kerr.} In \cite{Ke} we counted the same kind of modes for the Kerr hole, $D=4$, where they are thresholds of a massive spin-2 field. There the equations separate, and one equation is left. The theorem in Section~\ref{gen} is made for the case in which several components stay coupled.
+
+\subsection{Why it is true}\label{why}
+Near extremality the metric between the horizon and the region $r-r_+\sim r_+$ is that of a throat: a two-dimensional anti-de Sitter space with a squashed sphere at each point. Its length is $\ln(1/(r_+T))$ in units of the radius of this space. A static deformation behaves in the throat like $z^s$, $z=r^2/r_+^2-1$. For the invariant modes there are three physical exponents. They satisfy $s(s+1)=\mathrm{(effective\ mass)}^2$. The mass term $k^2$ alone would push the effective mass up. The rotation mixes the components, and one combination is attracted. For $k$ between $k_-$ and $k_+$ its effective mass squared is $-\frac14-q^2$, so $s=-\half\pm iq$, and the wave is $z^{-1/2}\cos(q\ln z+\dots)$.
+
+The horizon fixes the phase at one end. At the other end the outer region accepts one phase modulo $\pi$. The total phase is $q(k)\ln(1/(r_+T))$. When $k$ runs from $k_-$ to $k_+$, $q$ rises from $0$ to $q_{\max}$ and falls back to $0$. Each accepted value is passed twice. This gives the factor $2q_{\max}/\pi$. At fixed $k$ the phase grows when $T$ falls; this gives (c). \emph{What does the work} is the mass term together with the rotation: at $k\to0$ and at large $k$ there is no oscillation. \emph{Units.} One more pair of onsets appears each time $r_+T$ becomes smaller by a factor $e^{\pi/q_{\max}}$, which is about $126$ for $D=5$.
+
+\emph{The largest onset} can come close to $k_+$ only when $q\ln(1/(r_+T))$ is about $\pi$ or more. Since $q^2$ vanishes linearly at $k_+$, the distance to the limit is of the order $1/\ln^2(1/(r_+T))$.
+
+\emph{Charged modes.} Here the equation at infinity, at the frequency of the horizon, contains an attraction $\sim1/r^2$ in addition to the decay rate $K=(k^2-4m^2\Oh^2)^{1/2}$. If the attraction is stronger than Hardy's constant there are infinitely many bound states with $K\to0$, as for an electron in the field of a dipole. In the throat the picture is that of the invariant modes.
+
+\subsection{What is not shown}\label{not}
+(1) Nothing for Myers--Perry holes with unequal spins, where the equations depend on more than one variable. Separated equations for perturbations of these holes (without the line) were posted recently \cite{Sa,ZL,LZ}; we have not used them. (2) Nothing for Kerr--(anti-)de Sitter holes, for charged holes such as Kerr--Newman, or for even $D$. (3) No exact number of onsets of invariant modes at any temperature, no upper bound, and no proof that there is only one away from extremality. (4) The theorems do not say where the second and the third onset appear; Section~\ref{num} gives numbers. (5) The bound in Theorem~\ref{T1}(a) counts multiplicity. In numbers all onsets are simple. (6) At an onset an instability can begin or end. We do not show on which side of the further onsets the string is unstable. (7) An onset at $k>0$ is a property of the string. It does not mean that the hole itself is unstable, and for $D=5$ no instability of the hole was found \cite{MS,DMS}. (8) Nothing about the limit $k\to0$. (9) Nothing about nature.
+
+\subsection{Search for earlier work}\label{search}
+On 26 December 2026 we looked at the titles and most abstracts of the papers that INSPIRE lists as citing \cite{DIMSW} (16) and \cite{DMS} (49), at the results of five queries on INSPIRE with general words, and at the public repository OpenRSI-Foundation/physics-commons with general words. We read or searched the text of \cite{DIMSW,DMS,DFMRS,KKR,DFMSE,DR,HI} and of the sequel \cite{DIMSW2}. We have not found a proof that the number of onsets grows without bound, nor a remark on several onsets of the invariant modes in $D=5$. \emph{Gaps:} Zenodo, HAL, hexagonmath.org and theses were not searched; \cite{HW,ILM,HKS,Sa,ZL,LZ} were cited from earlier reading or from their abstracts. This is not a statement of priority.
+
+\section{A count for systems with a long throat}\label{gen}
+\subsection{Setting}
+Consider linear equations for $w(z)\in\RR^{2n}$, $0<z\le z_0$,
+\begin{equation}\label{ham}w'=\mathcal J\,\mathcal H(z;p,\delta)\,w,\qquad p\in[p_0,p_1],\quad0<\delta\le\delta_0,\end{equation}
+with the standard symplectic matrix $\mathcal J$ and a real symmetric matrix $\mathcal H$. $p$ is a parameter such as $k^2$. The horizon is at $z=0$, and $\delta$ plays the role of the temperature. A \emph{Lagrangian plane} is an $n$-dimensional space on which the symplectic form $\varsigma$ vanishes. The equation carries Lagrangian planes to Lagrangian planes.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(H1)] The solutions that are regular at the horizon form a Lagrangian plane $\EH(z;p,\delta)$. It is continuous in $(z,p,\delta)$.
+\item[(H2)] The values at $z_0$ of the solutions that are admissible outside form a Lagrangian plane $\Eo(p,\delta)$, continuous on $[p_0,p_1]\times[0,\delta_0]$. $\mathcal H$ is continuous on $(0,z_0]\times[p_0,p_1]\times[0,\delta_0]$. Both statements include $\delta=0$.
+\item[(H3)] There are positive diagonal symplectic matrices $P(z)$, continuous in $z$, such that $\hat w=P(z)^{-1}w$ satisfies
+\[\frac{d\hat w}{du}=\bigl(M_0(p)+E\bigr)\hat w,\qquad u=\ln z,\qquad|E|\le C_0\,(z+\delta/z)\quad\text{for }K_0\delta\le z\le z_0,\]
+where $M_0(p)$ does not depend on $z$ and $\delta$. For each $K\ge K_0$ the planes $P(K\delta)^{-1}\EH(K\delta;p,\delta)$ converge for $\delta\to0$, uniformly in $p$.
+\item[(H4)] (for a single $p$) Every eigenvalue of $M_0(p)$ on the imaginary axis is semisimple and not $0$.
+\end{itemize}
+Under (H4) the real space that belongs to the imaginary eigenvalues has a symplectic basis in which $M_0$ is a sum of rotations $(x_j,y_j)\mapsto\sigma_j(-y_j,x_j)$ with real $\sigma_j\ne0$. Let $\sig(p)=\sum_j\sigma_j$. If there is no imaginary eigenvalue, $\sig(p)=0$. If there is one simple pair $\pm iq$, then $\sig(p)=\pm q$. An \emph{onset} is a pair $(p,\delta)$ with $\EH(z_0)\cap\Eo\ne\{0\}$; its multiplicity is the dimension of this space.
+\begin{theorem}[general count]\label{T4} Assume {\rm(H1)} to {\rm(H3)}.\\
+{\rm(a)} Let {\rm(H4)} hold at $p_0$ and at $p_1$. There is a constant $C$ such that for every $\delta\le\delta_0$ the number of onsets with $p_0\le p\le p_1$, counted with multiplicity, is at least $\frac1\pi|\sig(p_1)-\sig(p_0)|\ln\frac1\delta-C$.\\
+{\rm(b)} Let {\rm(H4)} hold at a fixed $p$. There is a constant $C$ such that for all $\delta_2<\delta_1\le\delta_0$ the number of onsets with this $p$ and $\delta_2\le\delta\le\delta_1$, counted with multiplicity, is at least $\frac1\pi|\sig(p)|\ln\frac{\delta_1}{\delta_2}-C$.\end{theorem}
+Nothing is assumed about the region outside the throat except (H2), and the kinetic form of the problem need not be positive. This matters for rotating holes.
+
+\subsection{Lagrangian planes and angles}
+Let the plane $\cL$ be the image of the $2n\times n$ matrix with blocks $X$, $Y$. Then $S(\cL)=(X+iY)(X-iY)^{-1}$ is unitary, symmetric, and depends on $\cL$ only. Let $\theta(\cL)=\arg\det S(\cL)$, defined modulo $2\pi$. Along a continuous path of planes $\theta$ has a continuous branch, and we speak of its \emph{change}.
+
+\emph{(1) Counting.} A vector $(x,y)$ lies in $\cL$ if and only if $x+iy=S(\cL)(x-iy)$. So $\dim(\cL_1\cap \cL_2)=\dim\ker(S(\cL_1)S(\cL_2)^{-1}-1)$: if $S_1\bar\zeta=S_2\bar\zeta$, the antilinear map $\bar\zeta\mapsto\overline{S_1\bar\zeta}$ is an involution of this complex space, and its fixed vectors form the real space $\cL_1\cap \cL_2$. Now let $\cL_1(t)$, $\cL_2(t)$, $0\le t\le1$, be continuous paths. The eigenvalues of $S(\cL_1)S(\cL_2)^{-1}$ can be written as $e^{i\phi_j(t)}$ with continuous real $\phi_1,\dots,\phi_n$. A continuous function whose change is $\Delta\phi_j$ takes values in $2\pi\mathbb Z$ at least $|\Delta\phi_j|/2\pi-1$ times. Therefore
+\begin{equation}\label{count}\sum_t\dim\bigl(\cL_1(t)\cap \cL_2(t)\bigr)\ \ge\ \frac1{2\pi}\bigl|\Delta\theta(\cL_1)-\Delta\theta(\cL_2)\bigr|-n .\end{equation}
+
+\emph{(2) The plane does not matter.} Let $\Phi(t)$ be a continuous path of symplectic matrices. For any two Lagrangian planes the changes of $\theta(\Phi(t)\cL)$ and of $\theta(\Phi(t)\cL')$ differ by less than $4\pi n$. If $\cL\cap \cL'=\{0\}$, the unitary matrix $S(\Phi \cL)S(\Phi \cL')^{-1}$ never has the eigenvalue $1$, so none of its $n$ arguments changes by $2\pi$ or more. In general use a third plane that meets both only in $0$.
+
+\emph{(3) Scaling.} Let $P=\diag(D,D^{-1})$ with a positive diagonal matrix $D$. The path $P^t$, $0\le t\le1$, does not move the plane $X=0$. By (2), $\theta(P^t\cL)$ changes by less than $4\pi n$ for every $\cL$. So if $\cL(t)$ and $P(t)$ are continuous, the changes of $\theta(P(t)\cL(t))$ and $\theta(\cL(t))$ differ by less than $8\pi n$.
+
+\begin{lemma}[rotation in the throat]\label{Lrot} Let $M_0$ satisfy {\rm(H4)}. There are $\eps>0$ and $C$ with the following property. If $E(u)$ is continuous on $[a,b]$, $M_0+E(u)$ is Hamiltonian, and $\int_a^b|E|\,du\le\eps$, then for every Lagrangian plane $\cL$ the change of $\theta$ along the flow of $M_0+E$ from $a$ to $b$, started at $\cL$, differs from $2\sig\cdot(b-a)$ by at most $C$.\end{lemma}
+\emph{Proof.} Put $E=0$ outside $[a,b]$. Let $\Pi_{\rm s},\Pi_{\rm c},\Pi_{\rm u}$ be the projections to the spaces $V_{\rm s},V_{\rm c},V_{\rm u}$ of the eigenvalues of $M_0$ with negative, zero and positive real part. By (H4), $e^{uM_0}$ is bounded on $V_{\rm c}$ for all $u$. For $\zeta\in V_{\rm c}$ solve
+\[w_\zeta(u)=e^{uM_0}\zeta+\int_{-\infty}^ue^{(u-v)M_0}(\Pi_{\rm s}+\Pi_{\rm c})E\,w_\zeta\,dv-\int_u^\infty e^{(u-v)M_0}\Pi_{\rm u}E\,w_\zeta\,dv\]
+by iteration in the bounded functions on $\RR$. For small $\eps$ this is a contraction, and $|w_\zeta(u)-e^{uM_0}\zeta|\le C\eps|\zeta|$ for all $u$. $w_\zeta$ solves $w'=(M_0+E)w$. For $u<a$ the difference $w_\zeta-e^{uM_0}\zeta$ lies in $V_{\rm u}$ and tends to $0$ for $u\to-\infty$. Since $\varsigma(w_\zeta,w_{\zeta'})$ is constant, it is equal to $\varsigma(\zeta,\zeta')$.
+
+In the same way, for each $u_0$ and each $\xi\in V_{\rm s}$ there is exactly one solution on $[u_0,\infty)$ that decays at $+\infty$ and has $\Pi_{\rm s}w(u_0)=\xi$; one replaces the integrals by $\int_{u_0}^u\Pi_{\rm s}$ and $-\int_u^\infty(\Pi_{\rm c}+\Pi_{\rm u})$. It satisfies $|w(u_0)-\xi|\le C\eps|\xi|$. Let $V_{\rm s}(u_0)$ be the space of these $w(u_0)$. The flow carries $V_{\rm s}(u)$ along. Letting $u\to\infty$ in the constant form $\varsigma$ we see that $\varsigma$ vanishes on $V_{\rm s}(u)$ and between $V_{\rm s}(u)$ and all $w_\zeta(u)$.
+
+Choose a Lagrangian plane $\ell$ of $V_{\rm c}$. Then $\cL_*(u)=V_{\rm s}(u)\oplus\{w_\zeta(u):\zeta\in\ell\}$ is Lagrangian, is carried along by the flow, and for all $u$ it has distance at most $C\eps$ from $\cL_0(u)=V_{\rm s}\oplus e^{uM_0}\ell$. For small $\eps$ the changes of $\theta(\cL_*)$ and $\theta(\cL_0)$ differ by at most $2$. There is a symplectic matrix $T_0$ that maps $V_{\rm s}$ to a span of $x$-axes, $V_{\rm c}$ to the span of the remaining $x_j,y_j$, such that $M_0$ acts on it by the rotations above, and $\ell$ to the $x_j$-axes. Then $T_0\cL_0(u)$ is the sum of a fixed plane and of lines at the angles $\sigma_ju$, and $\theta(T_0\cL_0(u))$ changes by exactly $2\sig\cdot(b-a)$. Join $T_0$ to $1$ by a path $T_t$ of symplectic matrices. The change of $\theta(T_t\cL)$ along it is a continuous function of $\cL$ on the compact space of Lagrangian planes, hence bounded. So the change of $\theta(\cL_0)$ is $2\sig\cdot(b-a)+O(1)$. By (2) the same holds for every $\cL$. All bounds depend on $M_0$ only.\hfill$\square$
+
+\subsection{Proof of Theorem \ref{T4}}
+(a) Choose $K\ge K_0$ large and $z_1\le z_0$ small, such that $\int|E|\,du\le C_0(z_1+1/K)\le\eps$ over $K\delta\le z\le z_1$, for $M_0(p_0)$ and $M_0(p_1)$. It is enough to consider small $\delta$. On the rectangle $K\delta\le z\le z_0$, $p_0\le p\le p_1$ the function $\theta(\EH)$ has a continuous branch. Its change from $p_0$ to $p_1$ at $z=z_0$ is the change at $z=K\delta$ plus $R(p_1)-R(p_0)$, where $R(p)$ is the change from $K\delta$ to $z_0$ at fixed $p$. The change at $K\delta$ is bounded for $\delta\to0$, by the convergence in (H3) and by (3). For $p=p_0,p_1$ Lemma~\ref{Lrot} and (3) give the change from $K\delta$ to $z_1$: $2\sig(p)\ln\frac{z_1}{K\delta}+O(1)$. From $z_1$ to $z_0$ the flow is continuous in all variables on a compact set, so the change is $O(1)$. Altogether the change of $\theta(\EH)$ in $p$ at $z_0$ is $2(\sig(p_1)-\sig(p_0))\ln\frac1\delta+O(1)$. The change of $\theta(\Eo)$ in $p$ is $O(1)$, because $\theta(\Eo)$ has a continuous branch on the compact rectangle $[p_0,p_1]\times[0,\delta_0]$. Now use \eqref{count}.
+
+(b) Use $\delta$ as the parameter, on the region $K\delta\le z\le z_0$, $\delta_2\le\delta\le\delta_1$. The change of $\theta(\EH)$ at $z_0$ from $\delta_1$ to $\delta_2$ is $-R(\delta_1)$, plus the change along the line $z=K\delta$, plus $R(\delta_2)$. The middle term is bounded by (H3) and (3). So the sum is $2\sig(p)\ln\frac{\delta_1}{\delta_2}+O(1)$, and \eqref{count} gives the claim.\hfill$\square$
+
+\section{The invariant modes}\label{inv}
+\subsection{The equations}
+Let $e_0=f\,dt$, $e_1=dr/\sqrt W$, $e_2=h(\sigma-\Om\,dt)$ and let $e_i$, $i=3,\dots,D-1$, be $r$ times an orthonormal frame of $\mathbb{CP}^N$. Let $J_{ij}$ be the components of the K\"ahler form, so that $d\sigma=r^{-2}\sum_{i,j}J_{ij}\,e_i\wedge e_j$. An invariant tensor has the components
+\[h_{00}=A_0,\quad h_{11}=A_1,\quad h_{22}=A_2,\quad h_{02}=V,\quad h_{ij}=F\delta_{ij},\]
+functions of $r$. The reflection excludes $h_{01}$ and $h_{12}$. Let a prime be the derivative along $e_1$, that is $\sqrt W\,d/dr$, and
+\[\alpha=\frac{f'}f,\quad\gamma=\frac{h'}h,\quad\eta=\frac{r'}r,\quad\beta=-\frac{h\,\Om'}f=\frac{4(N+1)Ma}{r^{2N+2}+2Ma^2},\quad\mathsf a=\frac h{r^2},\quad\tau=\alpha+\gamma+2N\eta .\]
+With $P=\alpha(A_0+A_1)+\frac\beta2V$, $Q=\alpha V+\frac\beta2(A_2-A_1)$, $\tilde P=-\frac\beta2(A_0+A_1)+\gamma V$, $\tilde Q=-\frac\beta2V+\gamma(A_2-A_1)$ and
+\[K_1=\alpha'+\alpha^2-{\textstyle\frac34}\beta^2,\quad K_2=\alpha\gamma+{\textstyle\frac14}\beta^2,\quad K_3=\gamma'+\gamma^2+{\textstyle\frac14}\beta^2,\quad K_4=\half\beta'+\beta\gamma,\quad c_1=\beta'+\tau\beta\]
+the components of $\nabla^c\nabla_ch+2\,{\rm Riem}\cdot h$, in the order $00$, $11$, $22$, $02$, $ii$, are
+\begin{equation}\label{five}\begin{aligned}
+&A_0''+\tau A_0'+2\beta V'+c_1V+{\textstyle\frac{\beta^2}2}(A_0+A_2)-2\alpha P-\beta\tilde P+2(K_1A_1+K_2A_2+2N\alpha\eta F),\\
+&A_1''+\tau A_1'-2\alpha P-\beta Q-\beta\tilde P+2\gamma\tilde Q+4N\eta^2(F-A_1)+2\bigl(K_1A_0-K_3A_2+2K_4V-2N(\eta'+\eta^2)F\bigr),\\
+&A_2''+\tau A_2'+2\beta V'+c_1V+{\textstyle\frac{\beta^2}2}(A_0+A_2)+\beta Q-2\gamma\tilde Q-4N\mathsf a^2(A_2-F)+2\bigl(K_2A_0-K_3A_1+2N(\mathsf a^2-\gamma\eta)F\bigr),\\
+&V''+\tau V'+\beta(A_0'+A_2')+{\textstyle\frac{c_1}2}(A_0+A_2)+\beta^2V-\alpha Q+{\textstyle\frac\beta2}P-{\textstyle\frac\beta2}\tilde Q-\gamma\tilde P-2N\mathsf a^2V+2(K_2V-K_4A_1-N\beta\eta F),\\
+&F''+\tau F'+2\mathsf a^2(A_2-F)-2\eta^2(F-A_1)+2\Bigl(\alpha\eta A_0+\beta\eta V+(\mathsf a^2-\gamma\eta)A_2-(\eta'+\eta^2)A_1\\
+&\hskip6cm+\bigl({\textstyle\frac{2N+2}{r^2}}-3\mathsf a^2-(2N-1)\eta^2\bigr)F\Bigr).
+\end{aligned}\end{equation}
+These formulas were derived by hand. The program \texttt{equations.py} compares them, for $N=1,2,3,4$, with a computation that uses nothing but the structure functions of the frame, exactly at random points modulo a prime. $N$ enters through sums over $\mathbb{CP}^N$ only, which are linear in $N$, so two values of $N$ are enough.
+
+Let $j=fhr^{2N}$. For two solutions $h$, $\tilde h$ of \eqref{eq} with the same $k$ the current $\langle\nabla_ch,\tilde h\rangle-\langle h,\nabla_c\tilde h\rangle$ has no divergence. So
+\begin{equation}\label{form}\varsigma(h,\tilde h)=j\,\bigl(\langle\nabla_1h,\tilde h\rangle-\langle h,\nabla_1\tilde h\rangle\bigr),\qquad\langle h,\tilde h\rangle=A_0\tilde A_0+A_1\tilde A_1+A_2\tilde A_2-2V\tilde V+2NF\tilde F,\end{equation}
+does not depend on $r$. With the variables $(A_0,A_1,A_2,V,F)$ and the momenta $j\cdot\diag(1,1,1,-2,2N)\nabla_1h$ the equations $\eqref{five}=k^2h$ have the form \eqref{ham} with $n=5$. The kinetic form is not positive. We do not impose the constraints on the trace and the divergence in advance. The next lemma says that we do not have to.
+\begin{lemma}\label{Lker} Let $\Lambda=0$, $k>0$. A solution $h$ of \eqref{eq} of the form above that is regular at the horizon and bounded by $e^{-\kappa r}$ with some $\kappa>0$, together with its derivatives, is trace-free and divergence-free. The space of these $h$ has dimension at most $3$. On the string, $e^{ikz}h$ is not of the form $\mathcal L_\xi g$ if $h\ne0$.\end{lemma}
+\emph{Proof.} The trace $\phi$ satisfies $\Box\phi=k^2\phi$. Multiply by $\phi$ and integrate over the space outside the horizon: $\int|\nabla\phi|^2+k^2\phi^2=0$, so $\phi=0$. The divergence $v_b=\nabla^ah_{ab}$ satisfies $\Box v=k^2v$, since the hole is Ricci-flat. By symmetry $v=v_1(r)e_1=d\psi$. So $d(\Box\psi-k^2\psi)=0$, and with a suitable additive constant $\Box\psi=k^2\psi$. Since $v$ decays, $\psi$ tends to a constant, which must be $0$ by the equation. As before $\psi=0$. \emph{Dimension:} the regular solutions of the five equations form a space of dimension $5$ (Section~\ref{hyp}). It contains $\phi_0g$ and $\nabla\nabla\psi_0-\frac{k^2}D\psi_0g$, where $\phi_0=\psi_0$ is the regular solution of $\Box\phi=k^2\phi$. The trace of the one tensor is $D\phi_0\neq0$. The other is trace-free and has the divergence $k^2(1-\frac1D)d\psi_0\ne0$. So the two conditions remove two dimensions. \emph{The last statement:} if $e^{ikz}h=\mathcal L_\xi g$, compare the parts proportional to $e^{ikz}$. The $zz$ component gives $\xi_z=0$, then the components $za$ give $\xi_a=0$.\hfill$\square$
+
+\subsection{The throat}\label{throat}
+We allow $\Lambda\ne0$ here. Let $r_+=1$, $z=r^2-1$. At $T=0$, $W$ has a double zero at $z=0$. Let $\ell$ be the radius of the two-dimensional anti-de Sitter space, that is, $e_1=\ell\,dz/z\,(1+O(z))$, and $l=\Lambda\ell^2$. For $z\to0$, in units with $\ell=1$: $\alpha\to1$; $\gamma,\eta\to0$; $\beta,\mathsf a$ tend to constants. The limit is a homogeneous Einstein space. Its Ricci tensor has $R_{00}=1-\frac{\beta^2}2$, $R_{22}=-\frac{\beta^2}2+2N\mathsf a^2$, $R_{ii}=\frac{2N+2}{r_+^2}-2\mathsf a^2$. So
+\begin{equation}\label{thr}\beta^2=2(1+l),\qquad4N\mathsf a^2=2(1+2l),\qquad\frac{(2N+2)\,\ell^2}{r_+^2}=l+2\mathsf a^2,\qquad\frac{-1}{N+2}<l .\end{equation}
+For $\Lambda=0$ this gives $\ell^2=r_+^2/(2N(N+1))$. Solutions proportional to $z^s$ satisfy, with $\lambda=s(s+1)-\mu$, $\mu=k^2\ell^2$, $b=1+l$, $a_2=2(1+2l)$, $U=\beta V$,
+\begin{equation}\label{expo}\begin{aligned}
+\lambda A_0&=2(1-b)A_0+2b(A_1-A_2)-2sU,&\lambda A_1&=2b(A_0+A_2)+2(1-b)A_1+2U,\\
+\lambda A_2&=2b(A_1-A_0)+(a_2-2b)A_2-2a_2F-2(s+1)U,&\lambda U&=-2b\bigl((s+1)A_0+sA_2+A_1+U\bigr),\\
+\lambda F&={\textstyle\frac{a_2}N}(F-A_2)-2lF .
+\end{aligned}\end{equation}
+The trace $-A_0+A_1+A_2+2NF$ and the divergence $(s+1)A_1+A_0+U$ are multiplied by $-2l$ when the right sides are inserted; one checks this line by line. So $-2l$ is a double root of the determinant of \eqref{expo}. The rest is a cubic:
+\begin{equation}\label{det}\det\nolimits_5=-(\lambda+2l)^2\,\mathsf C(\lambda),\qquad\mathsf C(\lambda)=(L_2-\lambda)(\lambda^2-2\lambda-4b\mu)+4b\mu\,\bigl(\lambda+2l-\nu(1+2l)\bigr),\quad L_2=4+6l+\nu(1+2l) .\end{equation}
+This identity is checked in exact arithmetic by \texttt{equations.py}. (The solution itself, for $\lambda\ne2s$, is $A_1=1$, $U=s(2-\lambda)/(\lambda-2s)$, $A_0=-(s+1)-U$, $A_2=(\lambda+2l+2b(s+1)+2lU)/(2b)$, $2NF=A_0-A_1-A_2$. We do not need it.)
+
+\emph{The roots.} Let $L_1=2+2l+\nu(1+2l)$. By \eqref{thr}, $L_1>2$ and $L_2=L_1+2(1+2l)>L_1$. For $\mu>0$ the equation $\mathsf C(\lambda)=0$ says
+\[\mu=\frac{\lambda(\lambda-2)(L_2-\lambda)}{8(1+l)(L_1-\lambda)} .\]
+The right side is negative for $0<\lambda<2$ and for $L_1<\lambda<L_2$. On $(2,L_1)$ it goes from $0$ to $\infty$, on $(L_2,\infty)$ also, and for $\lambda=-y<0$ it is
+\begin{equation}\label{mu}\mathsf m(y)=\frac{y(y+2)(y+L_2)}{8(1+l)(y+L_1)},\end{equation}
+which increases from $0$ to $\infty$. So for each $\mu>0$ there are exactly three roots, one in each of the three ranges, and they are simple.
+
+\emph{Where the wave oscillates.} The exponents are $s=-\half\pm(\frac14+\lambda+\mu)^{1/2}$. They are not real if and only if $\lambda+\mu<-\frac14$. For $\mu>0$ this is possible only for $\lambda=-y$, or for the double root if $\mu<2l-\frac14$. Let $l=0$. Then $\mathsf m(y)-y<-\frac14$ is equivalent to $y^3-(2-\nu)y^2-(6+6\nu)y+4+2\nu<0$. This polynomial is positive at $0$, equal to $-3-3\nu$ at $1$, and positive for large $y$. So it is negative exactly between two positive numbers $y_-<1<y_+$. For $D=5$ it is $y^3-18y+8=(y-4)(y^2+4y-2)$, and $y_-=\sqrt6-2$, $y_+=4$. With $k^2r_+^2=2N(N+1)\mu$ this gives \eqref{cubic} and \eqref{q}. At $y=\frac{11}5$, $N=1$ we have $q^2=0.4224\ldots$, which gives $q_{\max}>0.6499$.
+
+\subsection{The hypotheses}\label{hyp}
+Let $\Lambda=0$, $r_+=1$, $\delta=d$, $p=k^2$, and let $[p_0,p_1]$ be a closed interval with $p_0>0$.
+
+(H1) In the variable $z$ the horizon is a regular singular point. Regular tensors have $A_0+A_1=O(z)$, $V=O(z^{1/2})$. With $\mathsf G=4r^2W$ the five functions $A_1$, $(A_0+A_1)/\mathsf G$, $A_2$, $V/\sqrt{\mathsf G}$, $F$ are power series in $z$, and their exponents are $0,0$; $0,-2$; $0,0$; $0,-1$; $0,0$. No exponent is a positive integer. So each choice of the five values at $z=0$ belongs to exactly one solution that is analytic at $z=0$, and it depends continuously on $(p,\delta)$. $\varsigma$ vanishes on these solutions, because $j=0$ at the horizon. The plane is Lagrangian.
+
+(H2) For $r\to\infty$ the equations are $h''=k^2h+O(1/r)(|h|+|h'|)$, uniformly for $p\in[p_0,p_1]$ and $0\le\delta\le\delta_0$. Hence there is a five-dimensional space of solutions that decay like $e^{-kr}$ up to powers of $r$, and it is continuous in $(p,\delta)$. $\varsigma=0$ on it. The coefficients are continuous for $z>0$ down to $\delta=0$.
+
+(H3) $W=z(z+2\delta)\times$ an analytic positive function of $z$ and $\delta$. For $z\ge K_0\delta$ every coefficient in \eqref{five}, multiplied by the power of $\ell$ that makes it dimensionless, is its limit in the throat plus $O(z+\delta/z)$, and the prime is $\ell^{-1}z\,d/dz\,(1+O(z+\delta/z))$. $j=\mathrm{const}\cdot z\,(1+O(z+\delta/z))$. Put $P(z)=\diag(z^{-1/2},z^{1/2})$ on (functions, momenta). Then $\hat w$ satisfies an equation as in (H3), and $M_0$ has the eigenvalues $s+\half$, $s$ from \eqref{expo}. At $z=K\delta$ use $z/\delta$ as the variable. For $\delta\to0$ the coefficients converge, uniformly on compact sets including the horizon, to those of the near-horizon geometry of a hole with small temperature. The regular solutions converge with them, after the second and the fourth of the five functions are multiplied by $\delta^2$ and $\delta$.
+
+(H4) The eigenvalues of $M_0$ are $\pm(\frac14+\lambda+\mu)^{1/2}$ for the five roots $\lambda$ of \eqref{det}. For $l=0$ the double root $\lambda=0$ gives the real numbers $\pm(\frac14+\mu)^{1/2}$, the roots above $2$ give real numbers, and $\lambda=-y$ gives $\pm(\frac14+\mathsf m(y)-y)^{1/2}$. For $k\in(k_-,k_+)$ these are $\pm iq(k)$, simple. For $k\notin[k_-,k_+]$ no eigenvalue is imaginary. So (H4) holds for all $k\ne k_\pm$, with $|\sig|=q(k)$ inside $(k_-,k_+)$ and $\sig=0$ outside $[k_-,k_+]$. The sign of $\sig$ is constant on $(k_-,k_+)$, because $\pm iq$ is a simple pair that never reaches $0$ there.
+
+\subsection{Proof of Theorem \ref{T1}}
+By Lemma~\ref{Lker} the onsets in the sense of Section~\ref{gen} are those of Section~\ref{def}, with the same multiplicity, which is at most $3$. $r_+T$ and $\delta$ have a bounded quotient, so $\ln(1/\delta)=\ln(1/(r_+T))+O(1)$.
+
+(a) Let $k_0<k_-$, let $k_1$ be the point where $q=q_{\max}$, and $k_2>k_+$. Theorem~\ref{T4}(a) on $[k_0^2,k_1^2]$ and on $[k_1^2,k_2^2]$ gives twice $\frac{q_{\max}}\pi\ln\frac1\delta-C$. At most three onsets were counted twice, those at $k_1$. (b) In every open interval inside $(k_-,k_+)$ there are $k_0<k_1$ with $q(k_0)\ne q(k_1)$, since $q^2$ is an analytic function of $k$ that is not constant. Theorem~\ref{T4}(a) gives at least $\frac1\pi|q(k_1)-q(k_0)|\ln\frac1\delta-C$ onsets with multiplicity. An interval close to $k_+$ gives the statement on $k_{\max}$. (c) is Theorem~\ref{T4}(b).\hfill$\square$
+
+\subsection{With a cosmological constant}\label{lam}
+For $\Lambda\ne0$ the product with a line does not solve Einstein's equations, and we speak about the hole only. A \emph{static mode} is a number $\mu>0$ for which $\nabla^c\nabla_ch_{ab}+2R_{acbd}h^{cd}=\mu h_{ab}$ has a solution $h\ne0$ of the form of Section~\ref{inv}, trace-free, divergence-free and regular at the horizon, that is normalisable at infinity ($\Lambda<0$) or regular at the cosmological horizon ($\Lambda>0$).
+
+\medskip\noindent\textbf{Theorem \ref{T1}$'$.} \emph{Let $N\ge1$, and let $\Lambda r_+^2$ be fixed, with $\Lambda<0$, or with $0<\Lambda r_+^2\le\eps_N$ for a certain $\eps_N>0$. There are $c>0$ and $C$ such that for $T\to0$ the number of static modes, counted with multiplicity, is at least $c\ln\frac1{r_+T}-C$.}
+
+\medskip\emph{Proof.} \emph{Extremal holes.} Let $g=-\Lambda/(2N+2)$, $r_+=1$. The conditions $W=0$, $dW/dr=0$ at $r=1$ give $a^2=(N+(N+1)g)/((N+1)(1+g)^2)$ and $2M=(1+g)/(1-a^2(1+g))$. For $g>0$ this is a hole: $a^2(1+g)<1$, so $M>0$, and $r^{2N+2}W$ is a convex function of $r^2$ with a double zero at $r=1$. For small $g<0$ it is one by continuity. For $T>0$ and fixed $g$, $\delta$ is defined as before, and $\ln\frac1\delta=\ln\frac1{r_+T}+O(1)$.
+
+\emph{Throat.} At $y=1$ one finds from \eqref{mu}
+\[-\frac14-\bigl(\mathsf m(1)-1\bigr)=\frac{3(1+2l)^2(1+\nu)}{8(1+l)(3+2l+\nu(1+2l))}>0 .\]
+So with $\mu\ell^2=\mathsf m(1)$ there is oscillation, with one simple pair $\pm iq$. For $\mu\ell^2$ large there is none, since $\mathsf m(y)-y\to\infty$. For $\mu\to0$ and $l\le0$ there is none, since then $\mathsf m(y)-y\to0$. For small $l>0$ take $\mu_0\ell^2$ below the lower end of the interval of oscillation at $l=0$. By continuity there is no oscillation at $\mu_0$, and $\mu_0>2\Lambda$. The double root $-2l$ gives $\frac14+\mu\ell^2-2l>0$, a real pair. So (H4) holds at $\mu_0$, at the $\mu_1$ just named, and at a large $\mu_2$. (H1) and (H3) are as before.
+
+\emph{Outer end.} Let $\Lambda>0$. The cosmological horizon is a regular singular point like the horizon and gives a Lagrangian plane that is continuous in all parameters. Let $\Lambda<0$. For $r\to\infty$ we have $\alpha,\gamma,\eta\to\sqrt g$, $\beta,\mathsf a\to0$, and the equations \eqref{five} become equations with constant coefficients in $\ln r$, up to $O(r^{-2})$. For a power $r^{-x}$ they give $x(x-2N-2)=\mu/g$ three times and $x(x-2N-2)=\mu/g+4N+4$ twice; the last belongs to $A_1$ and to the trace. For $\mu>0$ one solution of each equation is positive and larger than $2N+2$, the other is negative. The five solutions with the larger exponents are the normalisable ones. They form a plane that is continuous in $(\mu,\delta)$, and $\varsigma=0$ on it, since $j=O(r^{2N+2})$.
+
+\emph{Constraints.} The trace $\phi$ satisfies $\Box\phi=(\mu-2\Lambda)\phi$, and the divergence satisfies $(\Box+\Lambda)v=\mu v$, so $v=d\psi$ with $\Box\psi=(\mu-2\Lambda)\psi$ after a constant is added. Since $\mu>2\Lambda$ both vanish as in Lemma~\ref{Lker}; for $\Lambda>0$ one integrates between the two horizons. Now apply Theorem~\ref{T4}(a) to $[\mu_0,\mu_1]$ and $[\mu_1,\mu_2]$.\hfill$\square$
+
+\section{The charged modes: proof of Theorem \ref{T2}}\label{ch}
+Let $D=5$, $r_+=1$, $y=r^2$, $c=r_-^2$, so $W=(y-1)(y-c)/y^2$, $h^2=(y^2+c)/y$, $\Om=\sqrt{c(1+c)}/(y^2+c)$ and $\Oh^2=c/(1+c)$.
+
+\emph{The equation.} For the wave \eqref{charged} the equation \eqref{eq} is equivalent to
+\begin{equation}\label{chQ}\frac4y\bigl((y-1)(y-c)Q_y\bigr)_y+\Bigl[\frac{h^2}{yW}(\om-2m\Om)^2-\frac{4m^2}{h^2}+\frac{4m}y-k^2\Bigr]Q=0,\end{equation}
+where $Q_y=dQ/dy$. This is (4.6) of \cite{DIMSW}. The program \texttt{charged\_modes.py} derives it again from the frame and the structure constants of $S^3$, exactly at random points modulo a prime, for $m=2,\frac52,3,\frac72$. For $\om=2m\Oh$ it becomes simpler. Let $K^2=k^2-4m^2\Oh^2$. We have
+\[\frac{h^2}{yW}(\Oh-\Om)^2=\Oh^2\,\frac{(y-1)(y+1)^2}{(y-c)(y^2+c)},\qquad\frac{\Oh^2(y-1)(y+1)^2-y(y-c)}{(y^2+c)(y-c)}=\Oh^2-\frac{1-c}{y-c},\]
+the second because $\Oh^2(1+c)=c$ and $c(y^2-y-1+c)-y^2+cy=-(1-c)(y^2+c)$. So \eqref{chQ}, multiplied by $y/4$, is
+\begin{equation}\label{ch1}\bigl((y-1)(y-c)Q_y\bigr)_y+\Bigl[m-m^2(1-c)\frac y{y-c}-\frac{K^2y}4\Bigr]Q=0 .\end{equation}
+
+\emph{Parts {\rm(a)} and {\rm(c)}.} Let $k$ be a charged onset, so $K>0$. Multiply \eqref{ch1} by $Q$ and integrate over $1<y<\infty$. $Q$ is analytic at $y=1$ and decays exponentially, so
+\[\int(y-1)(y-c)Q_y^2\,dy=\int[\dots]\,Q^2\,dy .\]
+Hardy's inequality is $\int(y-1)^2Q_y^2\ge\frac14\int Q^2$: integrate $\int Q^2=-2\int(y-1)QQ_y$ and use the inequality of Cauchy and Schwarz. Since $c<1$, the left side is at least $\frac14\int Q^2$. On the right $y/(y-c)\ge1$ and $K^2>0$, so $[\dots]<m-m^2(1-c)$. This gives $\frac14<m-m^2(1-c)$, which is the condition in (b). Also $[\dots]<m-\frac14K^2$ for $y>1$. This gives $K^2<4m-1$, which is (c). For $1-c=(4m-1)/(4m^2)$, that is $c=(2m-1)^2/(4m^2)$, one has $\Oh^2=c/(1+c)=(2m-1)^2/(8m^2-4m+1)$.
+
+\emph{Counting zeros.} For $K\ge0$ let $Q(y;K)$ be the solution of \eqref{ch1} that is analytic at $y=1$ with $Q(1)=1$. In \eqref{ch1} $K^2$ has the factor $-y/4<0$. By Sturm's comparison theorem the zeros of $Q(\cdot\,;K)$ move to the right when $K$ grows, and none appears at $y=1$. For $K>0$ either $Q$ grows like $e^{Kr}$ up to a power, or $K$ belongs to an onset. A zero passes to infinity exactly at the onsets, one at each: let $Q$ belong to an onset $K_*$ and let $K\ne K_*$ be close to it; then $(y-1)(y-c)(Q_y(K)Q(K_*)-Q(K)Q_y(K_*))=\frac14(K^2-K_*^2)\int_1^yQ(K)Q(K_*)y\,dy$, so the coefficient of the growing part changes its sign at $K_*$. For $K^2\ge4m-1$ there is no zero, by the inequality above applied up to the zero. So for $K_1>0$
+\begin{equation}\label{zeros}\text{the number of onsets with }K>K_1\text{ is the number of zeros of }Q(\cdot\,;K_1)\text{ in }(1,\infty)\text{, if }K_1\text{ is not an onset.}\end{equation}
+
+\emph{Part {\rm(b)}.} For $K=0$ and $y\to\infty$ the equation is that of Euler, with exponents $s(s+1)=m^2(1-c)-m<-\frac14$, up to $O(1/y)$. So $Q(\cdot\,;0)$ has infinitely many zeros. By continuity the number of zeros of $Q(\cdot\,;K_1)$ tends to infinity for $K_1\to0$, and \eqref{zeros} gives infinitely many onsets. Those with $K>K_1>0$ are finite in number.
+
+\emph{Part {\rm(d)}.} Let $1-c=2d$ and $y=1+d(\cosh\eta-1)$. For $v=\sqrt{\sinh\eta}\,Q$ equation \eqref{ch1} is, without approximation,
+\begin{equation}\label{chv}v_{\eta\eta}+\Bigl[m-\frac14-\frac{K^2y}4+\frac1{4\sinh^2\eta}-\frac{2m^2y}{1+\cosh\eta}\Bigr]v=0 .\end{equation}
+Fix $k_1$ as in (d). Then $K^2=k_1^2-4m^2\Oh^2=k_1^2-2m^2+O(d)$, and the bracket is $q^2+O(d+e^{-\eta}+de^\eta)$ for $\eta\ge1$. Let $\eta_0=\ln(1/d)$. In $1\le\eta\le\eta_0$ the angle of $(v_\eta,qv)$ turns by $q\eta_0+O(1)$, because the integral of the error is $O(1)$. For $\eta\le1$ the number of zeros is bounded. For $\eta\ge\eta_0$ use $y$ as the variable; \eqref{ch1} depends continuously on $c$ up to $c=1$, and $K^2$ is bounded below, so the number of zeros is bounded. Hence $Q$ has $\frac q\pi\ln\frac1d+O(1)$ zeros. With $r_+T=(1-c)/(2\pi\sqrt{1+c})$ and \eqref{zeros} the statement on the number follows. In particular there is an onset above each $k_1$ with $k_1^2<2m^2+4m-1$ if $T$ is small. By (c) no onset satisfies $k^2\ge2m^2+4m-1$, since $\Oh^2<\half$. This is \eqref{end}.\hfill$\square$
+
+\emph{Remarks.} (1) The number in (d) also follows from Theorem~\ref{T4}(b) with $n=1$, up to the upper bound. (2) At $T=0$, $c=1$, equation \eqref{ch1} has Bessel functions as solutions: $(y-1)^{1/2}Q$ is a combination of $\mathsf K_\rho$ and $\mathsf I_\rho$ at $K\sqrt{y-1}$, with $\rho^2=K^2-4m+1$. $\rho$ is imaginary exactly below the limit \eqref{end}. (3) For $\om=k$ the same calculation at infinity gives the exponents with $s(s+1)=m^2-m-\frac14k^2/(1-\Oh^2)$. The border $s=-\half$ is formula (4.12) of \cite{DIMSW}. We do not prove that their unstable modes end there. (4) At the end $k_+$ for $D=5$ and at \eqref{end} for $m=2$ the same number $\sqrt{15}$ appears. In both cases $\lambda=-4$ in the throat.
+
+\section{Three onsets at one temperature: proof of Theorem \ref{T3}}\label{cert}
+Let $D=5$, $r_+=1$, $d=\frac1{1000}$, $x=r^2-1$. The program \texttt{certified\_onsets.py} works in ball arithmetic: every number carries a proved bound of its error.
+
+\emph{The functions.} With $\mathsf G=4r^2W$ let $u=\bigl(A_1,\ (A_0+A_1)/\mathsf G,\ A_2,\ V/\sqrt{\mathsf G},\ F\bigr)$. The equations \eqref{five} become $\mathsf Gu_{xx}+C_1u_x+C_0u=k^2u$ with matrices of rational functions of $x$ that are regular at $x=0$. They are written out in the program, and \texttt{equations.py} compares them exactly with \eqref{five}. For $v=(u,xu_x)$ this is $xv_x=B(x)v$, where $B$ is analytic for $|x|<2d$ and for $x$ in the right half-plane; the singular points are $r^2=0$, $c$, $\pm i\sqrt c$.
+
+\emph{From the horizon.} The five regular solutions are power series in $x/d$. If $|B|\le b$ on $|x|\le R_0d$ and $q=R_1/R_0<1$, and if $bq/(1-q)\le n-|B(0)|$ for all $n>80$, then the coefficients satisfy $|v_n|\le\mathcal K R_1^{-n}$ for all $n$, where $\mathcal K$ is the largest $|v_n|R_1^n$ with $n\le80$. This bounds the rest of the series at $x=d/10$. Then Taylor polynomials of degree $80$ in steps of $0.16\,x$ follow. If $|B/x|\le b$ on a disc of radius $R$, then $|v|\le e^{bR}|v(x_0)|$ on it, and Cauchy's formula bounds the rest. The bounds $b$ are computed on boxes that cover the circle; by the maximum principle this is enough.
+
+\emph{From infinity.} Let $\rho$ be the proper distance and $\phi=j^{1/2}(A_0,A_1,A_2,V,F)$. Then $\phi_{\rho\rho}=(k^2+E_0)\phi+E_1\phi_\rho$ with matrices $E_0=O(r^{-2})$, $E_1=O(r^{-4})$. We look for the decaying solutions in the form $\phi_\rho=(-k+Z)\phi$. This is equivalent to
+\[Z(\rho)=-\int_\rho^\infty e^{-2k(\rho'-\rho)}\bigl(E_0-kE_1+E_1Z-Z^2\bigr)d\rho' .\]
+If $|E_0-kE_1|+|E_1|\zeta+\zeta^2\le2k\zeta$ and $|E_1|+2\zeta<2k$ for $r\ge r_1$, the right side is a contraction of the ball $|Z|\le\zeta$. It has one fixed point, which depends continuously on $k$, and this describes the space of all decaying solutions. At $r_1=8$ the program finds $\zeta=0.211$ for all $k\ge1.3$.
+
+\emph{The sign.} Let $\Phi$, $\Phi_\rho$ be the matrices of the five regular solutions at $r_1$. $k$ is an onset if and only if $\mathsf D(k)=\det(\Phi_\rho+(k-Z)\Phi)=0$, by Lemma~\ref{Lker}. The program decides the sign of $\mathsf D(k)$ for all $|Z|\le\zeta$ at once. At $kr_+=1.3$, $2$, $3.2$, $3.8$ the signs are $+,-,+,-$. $\mathsf D$ is continuous. This proves the three onsets. For the rest of the theorem: $\Oh/\Oe=((1-2d)/(1-d))^{1/2}=0.999499\dots$ and $1-a/a_{\rm ext}=1-\sqrt{1-2d}/(1-d)=5.0\times10^{-7}$.\hfill$\square$
+
+\emph{Controls.} The program encloses two published onsets: $1.268916$ without rotation, between $1.26891$ and $1.26892$, and $2.533565$ at $\Oh r_+=0.66$, between $2.53356$ and $2.53357$ \cite{DIMSW}. With one wrong sign in the equations the second is missed. The matrices $E_0$, $E_1$ are typed separately in the program; a test compares them with $C_0$, $C_1$ at three radii. An attempt with the same program at $d=8\times10^{-6}$ did not decide the signs, because the balls grew too much; so for that temperature we have numbers only.
+
+\section{Numbers}\label{num}
+\emph{Everything in this section is floating point, without error bounds. No theorem uses it.} The programs \texttt{count\_neutral.py} (all $N$, formulas \eqref{five}, solutions from both ends) and \texttt{count\_second.py} ($D=5$, curvature from the structure functions at each point, solutions from the horizon only) share no code. The onsets $kr_+$ of the invariant modes for $D=5$:
+\begin{center}\small\begin{tabular}{l|l|r|l}
+$d$&$1-\Oh/\Oe$&number&$kr_+$\\\hline
+$10^{-2}$&$5.0\times10^{-3}$&1&3.3271\\
+$1.8\times10^{-3}$&$9.0\times10^{-4}$&1&3.5449\\
+$1.2\times10^{-3}$&$6.0\times10^{-4}$&3&1.6709, 2.2658, 3.5783\\
+$10^{-3}$&$5.0\times10^{-4}$&3&1.5718, 2.4040, 3.5918\\
+$10^{-4}$&$5.0\times10^{-5}$&3&1.1837, 3.1218, 3.7061\\
+$8\times10^{-6}$&$4.0\times10^{-6}$&5&1.0623, 1.9428, 2.3947, 3.4173, 3.7673\\
+$10^{-6}$&$5.0\times10^{-7}$&5&1.0134, 1.4578, 3.0054, 3.5456, 3.7957\\
+$10^{-8}$&$5.0\times10^{-9}$&7&0.9602, 1.1753, 1.6467, 2.9206, 3.4273, 3.6894, 3.8287\\
+$10^{-10}$&$5.0\times10^{-11}$&9&0.9361, 1.0686, 1.3128, 1.7849, 2.8526, 3.3360, 3.5959, 3.7555, 3.8443
+\end{tabular}\end{center}
+The second program finds the same numbers at eight of these and other values of $d$ down to $10^{-6}$, with positions that agree within its grid of one per cent. The factor in Theorem~\ref{T1}(a), which is a lower bound, corresponds to an increase of $2q_{\max}\ln(10^2)/\pi=1.9$ per factor $100$. At $d=8\times10^{-6}$ the largest value is $3.76734$; \cite{DIMSW} give $3.767342$. The two additional onsets appear between $d=1.8\times10^{-3}$ and $1.2\times10^{-3}$. For $D=7$ we find $1,3,5,7,7$ onsets at $d=10^{-2},10^{-4},\dots,10^{-10}$, for $D=9$ the numbers $1,3,3,5,7$. The intervals are $(1.70,\,6.49)$ and $(2.51,\,9.05)$.
+
+\emph{Charged onsets.} For $m=2$ and $\Oh r_+=0.66$ the program \texttt{count\_charged.py} finds
+\[kr_+=2.67375,\quad2.641319,\quad2.640043,\quad2.640001,\ \dots\]
+The authors of \cite{DIMSW} give $2.673761$. The others are very close to $2m\Oh r_+=2.64$. Near this point the ratio of successive $K^2$ tends to $e^{-\pi/\rho}=0.032$, $\rho^2=m-m^2(1-c)-\frac14$. Closer to extremality they separate: at $d=10^{-2}$, $\Oh=0.995\,\Oe$, the largest three are $3.277$, $2.947$, $2.832$, with $2m\Oh r_+=2.814$. The numbers with $K>0.15$ at $d=10^{-2},\dots,10^{-10}$ are $3,5,7,9,11$ for $m=2$ and $4,7,9,11,14$ for $m=3$. The law for $K\to0$ is $1.94$ and $2.43$ per factor $100$.
+
+\section{Programs}\label{prog}
+The programs are in the folder \texttt{programs}. They need Python~3; some need NumPy or python-flint. Each one ends with an error if a check fails, and each contains controls, that is, runs with a deliberate mistake that have to be rejected.
+
+\emph{Used in proofs.} (1) \texttt{equations.py}, for \eqref{five}, \eqref{det}, for the Ricci tensor of \eqref{metric} and for the matrices of program (2): exact arithmetic modulo $2^{61}-1$ at random points. (2) \texttt{certified\_onsets.py}, for Theorem~\ref{T3}: ball arithmetic with python-flint (Arb). There is no second program in ball arithmetic; the two counting programs give the same three onsets in floating point. (3) \texttt{charged\_modes.py}, for \eqref{chQ} and \eqref{ch1}: exact arithmetic modulo a prime.
+
+\emph{Numbers only.} (4) \texttt{count\_neutral.py}, (5) \texttt{count\_second.py}, (6) \texttt{count\_charged.py}, for Section~\ref{num}.
+
+\section*{How this was made}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. Nobody outside the project has checked it, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{Bai} X.~Bai, Durkee--Reall instability holds for asymptotically flat extremal vacuum black holes in all dimensions $D\ge4$, issue 5518 of the public repository OpenRSI-Foundation/physics-commons, 23 December 2026, not peer reviewed, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5518}.
+\bibitem{BF} P.~Breitenlohner, D.~Z.~Freedman, Stability in gauged extended supergravity, Ann.\ Phys.\ 144 (1982) 249--281.
+\bibitem{Ke} A.~Canli, The number of thresholds of a Kerr black hole for a massive spin-2 field, preprint, version 1.0, 26 December 2026, not peer reviewed, \url{https://github.com/arhancanli/quantavane-kerr-number-of-thresholds}.
+\bibitem{DFMRS} O.~J.~C.~Dias, P.~Figueras, R.~Monteiro, H.~S.~Reall, J.~E.~Santos, An instability of higher-dimensional rotating black holes, JHEP 05 (2010) 076, arXiv:1001.4527.
+\bibitem{DFMSE} O.~J.~C.~Dias, P.~Figueras, R.~Monteiro, J.~E.~Santos, R.~Emparan, Instability and new phases of higher-dimensional rotating black holes, Phys.\ Rev.\ D 80 (2009) 111701, arXiv:0907.2248.
+\bibitem{DIMSW} O.~J.~C.~Dias, T.~Ishii, K.~Murata, J.~E.~Santos, B.~Way, Gregory--Laflamme encounters superradiance, JHEP 01 (2023) 147, arXiv:2211.02672.
+\bibitem{DIMSW2} O.~J.~C.~Dias, T.~Ishii, K.~Murata, J.~E.~Santos, B.~Way, Gregory--Laflamme and superradiance encounter black resonator strings, JHEP 02 (2023) 069, arXiv:2212.01400.
+\bibitem{DMS} O.~J.~C.~Dias, R.~Monteiro, J.~E.~Santos, Ultraspinning instability: the missing link, JHEP 08 (2011) 139, arXiv:1106.4554.
+\bibitem{DR} M.~Durkee, H.~S.~Reall, Perturbations of near-horizon geometries and instabilities of Myers--Perry black holes, Phys.\ Rev.\ D 83 (2011) 104044, arXiv:1012.4805.
+\bibitem{GL} R.~Gregory, R.~Laflamme, Black strings and $p$-branes are unstable, Phys.\ Rev.\ Lett.\ 70 (1993) 2837--2840, arXiv:hep-th/9301052.
+\bibitem{GPY} D.~J.~Gross, M.~J.~Perry, L.~G.~Yaffe, Instability of flat space at finite temperature, Phys.\ Rev.\ D 25 (1982) 330--355.
+\bibitem{GM} S.~S.~Gubser, I.~Mitra, The evolution of unstable black holes in anti-de Sitter space, JHEP 08 (2001) 018, arXiv:hep-th/0011127.
+\bibitem{HI} S.~Hollands, A.~Ishibashi, Instabilities of extremal rotating black holes in higher dimensions, Commun.\ Math.\ Phys.\ 339 (2015) 949--1002, arXiv:1408.0801.
+\bibitem{HW} S.~Hollands, R.~M.~Wald, Stability of black holes and black branes, Commun.\ Math.\ Phys.\ 321 (2013) 629--680, arXiv:1201.0463.
+\bibitem{HKS} G.~T.~Horowitz, M.~Kolanowski, J.~E.~Santos, Almost all extremal black holes in AdS are singular, JHEP 01 (2023) 162, arXiv:2210.02473.
+\bibitem{ILM} N.~Iqbal, H.~Liu, M.~Mezei, Quantum phase transitions in semilocal quantum liquids, Phys.\ Rev.\ D 91 (2015) 025024, arXiv:1108.0425.
+\bibitem{KKR} B.~Kleihaus, J.~Kunz, E.~Radu, Rotating nonuniform black string solutions, JHEP 05 (2007) 058, arXiv:hep-th/0702053.
+\bibitem{KLR} H.~K.~Kunduri, J.~Lucietti, H.~S.~Reall, Gravitational perturbations of higher dimensional rotating black holes: tensor perturbations, Phys.\ Rev.\ D 74 (2006) 084021, arXiv:hep-th/0606076.
+\bibitem{LZ} H.-D.~Lyu, J.-K.~Zhao, Separation of gravitational perturbations of Myers--Perry--(A)dS black holes in arbitrary dimensions via a single scalar potential, arXiv:2612.37609.
+\bibitem{MS} K.~Murata, J.~Soda, Stability of five-dimensional Myers--Perry black holes with equal angular momenta, Prog.\ Theor.\ Phys.\ 120 (2008) 561--579, arXiv:0803.1371.
+\bibitem{MP} R.~C.~Myers, M.~J.~Perry, Black holes in higher dimensional space-times, Ann.\ Phys.\ 172 (1986) 304--347.
+\bibitem{Re} H.~S.~Reall, Classical and thermodynamic stability of black branes, Phys.\ Rev.\ D 64 (2001) 044005, arXiv:hep-th/0104071.
+\bibitem{Sa} J.~E.~Santos, Separation of gravitational perturbations of singly spinning Myers--Perry black holes, arXiv:2610.18956.
+\bibitem{ZL} J.-K.~Zhao, H.-D.~Lyu, Separation of gravitational perturbations of Myers--Perry black holes, arXiv:2611.21591.
+\end{thebibliography}
+\end{document}

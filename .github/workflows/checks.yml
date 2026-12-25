@@ -1,0 +1,36 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'paper/main.tex', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy and python-flint
+        run: python3 -m pip install numpy python-flint
+      - name: equations.py, the equations of Theorem 1 (exact modulo a prime, four controls)
+        run: ./run_and_check.sh python3 equations.py
+      - name: charged_modes.py, the equation of Theorem 2 (exact modulo a prime, two controls)
+        run: ./run_and_check.sh python3 charged_modes.py
+      - name: certified_onsets.py, signs for Theorem 3 in ball arithmetic (three controls)
+        run: ./run_and_check.sh python3 certified_onsets.py
+      - name: count_neutral.py, numbers of onsets, floating point (one control)
+        run: ./run_and_check.sh python3 count_neutral.py
+      - name: count_second.py, the same for D = 5, second program (one control)
+        run: ./run_and_check.sh python3 count_second.py
+      - name: count_charged.py, numbers of charged onsets, floating point (one control)
+        run: ./run_and_check.sh python3 count_charged.py

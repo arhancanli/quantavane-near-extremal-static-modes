@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use this paper or the programs, please cite them as below. The growth of the number of negative modes towards extremality was seen by O. J. C. Dias, R. Monteiro and J. E. Santos, arXiv:1106.4554. The onsets of the D = 5 string were computed by O. J. C. Dias, T. Ishii, K. Murata, J. E. Santos and B. Way, arXiv:2211.02672. The mechanism is due to M. Durkee and H. S. Reall, arXiv:1012.4805."
+title: "Counting static modes of near-extremal rotating black holes and black strings"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-26
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-near-extremal-static-modes"
+preferred-citation:
+  type: article
+  title: "Counting static modes of near-extremal rotating black holes and black strings"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-near-extremal-static-modes"
+references:
+  - type: article
+    title: "The number of thresholds of a Kerr black hole for a massive spin-2 field"
+    authors:
+      - family-names: "Canli"
+        given-names: "Arhan"
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-kerr-number-of-thresholds"
+  - type: article
+    title: "Ultraspinning instability: the missing link"
+    authors:
+      - family-names: "Dias"
+        given-names: "Oscar J. C."
+      - family-names: "Monteiro"
+        given-names: "Ricardo"
+      - family-names: "Santos"
+        given-names: "Jorge E."
+    year: 2011
+    url: "https://arxiv.org/abs/1106.4554"
+  - type: article
+    title: "Gregory-Laflamme encounters superradiance"
+    authors:
+      - family-names: "Dias"
+        given-names: "Oscar J. C."
+      - family-names: "Ishii"
+        given-names: "Takaaki"
+      - family-names: "Murata"
+        given-names: "Keiju"
+      - family-names: "Santos"
+        given-names: "Jorge E."
+      - family-names: "Way"
+        given-names: "Benson"
+    year: 2023
+    url: "https://arxiv.org/abs/2211.02672"
+  - type: article
+    title: "Perturbations of near-horizon geometries and instabilities of Myers-Perry black holes"
+    authors:
+      - family-names: "Durkee"
+        given-names: "Mark"
+      - family-names: "Reall"
+        given-names: "Harvey S."
+    year: 2011
+    url: "https://arxiv.org/abs/1012.4805"
